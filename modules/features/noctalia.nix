@@ -25,7 +25,7 @@
     xdg.configFile."noctalia/noctalia-config.toml".source =
       pkgs.replaceVars ./noctalia/noctalia-config.toml
         {
-          wallpaper = "${pkgs.noctalia}/sh/noctalia/assets/noctalia-wallpaper.png";
+          wallpaper = "${pkgs.noctalia}/share/noctalia/assets/noctalia-wallpaper.png";
         };
   };
 }
