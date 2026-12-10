@@ -1,8 +1,8 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.base = { config, ... }: {
     programs.nh = {
       enable = true;
-      flake = "/home/jacobc/nixos-config";
+      flake = config.my.flakePath;
       clean = {
         enable = true;
         extraArgs = "--keep 5 --keep-since 14d";

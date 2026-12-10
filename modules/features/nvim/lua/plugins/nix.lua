@@ -1,4 +1,4 @@
-local flake = '(builtins.getFlake "' .. vim.fn.expand("~/nixos-config") .. '")'
+local flake = '(builtins.getFlake "' .. (vim.env.NH_FLAKE or vim.fn.expand("~/nixos-config")) .. '")'
 local host = flake .. ".nixosConfigurations." .. vim.fn.hostname()
 
 return {

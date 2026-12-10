@@ -7,9 +7,15 @@
       title CachyOS
       efi /EFI/limine/BOOTX64.EFI
     '';
+    my.flakePath = "/home/jacobc/nixos-config";
   };
 
   flake.nixosConfigurations.hp-envy = inputs.nixpkgs.lib.nixosSystem {
-    modules = with self.modules.nixos; [ base hp-envy niri noctalia ];
+    modules = with self.modules.nixos; [
+      base
+      hp-envy
+      niri
+      noctalia
+    ];
   };
 }
