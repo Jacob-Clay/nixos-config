@@ -9,7 +9,6 @@
     home.packages = with pkgs; [
       kanshi
       wl-clipboard
-      nautilus
       capitaine-cursors
       inputs.niri-adv-rules.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
