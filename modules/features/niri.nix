@@ -12,6 +12,16 @@
       nautilus
       capitaine-cursors
     ];
+
+    home.pointerCursor = {
+      enable = true;
+      name = "capitaine-cursors";
+      package = pkgs.capitaine-cursors;
+      size = 24;
+      gtk.enable = true;
+    };
+    gtk.enable = true;
+
     xdg.configFile = {
 
       "niri/config.kdl".source = ./niri/config.kdl;

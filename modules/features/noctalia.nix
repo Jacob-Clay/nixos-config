@@ -9,9 +9,23 @@
 
     home-manager.sharedModules = [ self.modules.homeManager.noctalia ];
     security.pam.services.greetd.enableGnomeKeyring = true;
+
+    qt = {
+      enable = true;
+      platformTheme = "qt5ct";
+    };
+    programs.dconf.enable = true;
   };
 
-  flake.modules.homeManager.noctalia = {
-    xdg.configFile."noctalia/noctalia-config.toml".source = ./noctalia/noctalia-config.toml;
+  flake.modules.homeManager.noctalia = { pkgs, ... }: {
+    home.packages = [
+      pkgs.adw-gtk3
+      pkgs.dconf
+    ];
+    xdg.configFile."noctalia/noctalia-config.toml".source =
+      pkgs.replaceVars ./noctalia/noctalia-config.toml
+        {
+          wallpaper = "${pkgs.noctalia}/sh/noctalia/assets/noctalia-wallpaper.png";
+        };
   };
 }
