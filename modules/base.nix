@@ -10,5 +10,6 @@
 
     networking.networkmanager.enable = true;
     programs.git.enable = true;
+    environment.systemPackages = [ pkgs.kitty ];
   };
 }
