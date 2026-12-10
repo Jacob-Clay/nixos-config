@@ -8,6 +8,7 @@
     };
 
     home-manager.sharedModules = [ self.modules.homeManager.noctalia ];
+    security.pam.services.greetd.enableGnomeKeyring = true;
   };
 
   flake.modules.homeManager.noctalia = {

@@ -8,80 +8,103 @@
     environment.pathsToLink = [ "/share/zsh" ];
     home-manager.sharedModules = [ self.modules.homeManager.zsh ];
   };
-  
+
   flake.modules.homeManager.zsh = { lib, pkgs, ... }: {
-    home.packages = with pkgs; [ eza bat bat-extras.batman ];
-    home.sessionPath = [ "$HOME/.local/bin" ];
-    home.sessionVariables = {
-      EDITOR = "nvim";
-      BAT_THEME = "Catppuccin Mocha";
+    home = {
+      packages = with pkgs; [
+        eza
+        bat
+        bat-extras.batman
+      ];
+      sessionPath = [ "$HOME/.local/bin" ];
+      sessionVariables = {
+        EDITOR = "nvim";
+        BAT_THEME = "Catppuccin Mocha";
+      };
     };
 
-    programs.fzf.enable = true;
-    programs.zoxide.enable = true;
+    programs = {
+      fzf.enable = true;
+      zoxide.enable = true;
 
-    programs.zsh = {
-      enable = true;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
-      historySubstringSearch.enable = true;
-      
-      oh-my-zsh = {
+      zsh = {
         enable = true;
-        plugins = [ "git" "sudo" "extract" "copyfile" ];
-        extraConfig = ''
-          DISABLE_MAGIC_FUNCTIONS="true"
-          ENABLE_CORRECTION="true"
-          COMPLETION_WAITING_DOTS="true"
-        '';
+        autosuggestion.enable = true;
+        syntaxHighlighting.enable = true;
+        historySubstringSearch.enable = true;
+
+        oh-my-zsh = {
+          enable = true;
+          plugins = [
+            "git"
+            "sudo"
+            "extract"
+            "copyfile"
+          ];
+          extraConfig = ''
+            DISABLE_MAGIC_FUNCTIONS="true"
+            ENABLE_CORRECTION="true"
+            COMPLETION_WAITING_DOTS="true"
+          '';
+        };
+
+        plugins = [
+          {
+            name = "powerlevel10k";
+            src = pkgs.zsh-powerlevel10k;
+            file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
+          }
+          {
+            name = "you-should-use";
+            src = pkgs.zsh-you-should-use;
+            file = "share/zsh/plugins/you-should-use/you-should-use.plugin.zsh";
+          }
+        ];
+
+        history = {
+          ignorePatterns = [
+            "\\&"
+            "[bf]g"
+            "c"
+            "clear"
+            "history"
+            "exit"
+            "q"
+            "pwd"
+            "* --help"
+          ];
+          ignoreAllDups = true;
+          share = false;
+        };
+        setOptions = [ "INC_APPEND_HISTORY" ];
+
+        shellAliases = {
+          h = "history";
+          hg = "history | grep ";
+          man = "batman";
+          make = "make -j$(nproc)";
+          ninja = "ninja -j$(nproc)";
+          n = "ninja";
+          c = "clear";
+          jctl = "journalctl -p 3 -xb";
+          ga = "git add .";
+          gc = "git commit -m";
+          ls = "eza --icons always";
+          ll = "eza -lh --icons --git";
+          la = "eza -lah --icons --git";
+          rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config";
+          update = "nix flake update --flake ~/nixos-config && rebuild";
+        };
+
+        initContent = lib.mkMerge [
+          (lib.mkBefore ''
+            if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
+              source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
+              fi
+          '')
+          (lib.mkAfter "source ${./zsh/p10k.zsh}")
+        ];
       };
-
-      plugins = [
-        {
-          name = "powerlevel10k";
-          src = pkgs.zsh-powerlevel10k;
-          file = "share/zsh-powerlevel10k/powerlevel10k.zsh-theme";
-        }
-        {
-          name = "you-should-use";
-          src = pkgs.zsh-you-should-use;
-          file = "share/zsh/plugins/you-should-use/you-should-use.plugin.zsh";
-        }
-      ];
-
-      history = {
-        ignorePatterns = [ "\\&" "[bf]g" "c" "clear" "history" "exit" "q" "pwd" "* --help" ];
-        ignoreAllDups = true;
-        share = false;
-      };
-      setOptions = [ "INC_APPEND_HISTORY" ];
-
-      shellAliases = {
-        h = "history";
-        hg = "history | grep ";
-        man = "batman";
-        make = "make -j$(nproc)";
-        ninja = "ninja -j$(nproc)";
-        n = "ninja";
-        c = "clear";
-        jctl = "journalctl -p 3 -xb";
-        ga = "git add .";
-        gc = "git commit -m";
-        ls = "eza --icons always";
-        ll = "eza -lh --icons --git";
-        la = "eza -lah --icons --git";
-        rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config";
-        update = "nix flake update --flake ~/nixos-config && rebuild";
-      };
-
-      initContent = lib.mkMerge [
-        (lib.mkBefore ''
-          if [[ -r "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh" ]]; then
-            source "''${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-''${(%):-%n}.zsh"
-            fi
-        '')
-        (lib.mkAfter "source ${./zsh/p10k.zsh}")
-      ];
     };
   };
 }
