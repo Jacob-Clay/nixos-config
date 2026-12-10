@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.hp-envy = {
+  flake.modules.nixos.hp-envy = { ... }: {
     imports = [ ./hp-envy/_hardware-configuration.nix ];
     networking.hostName = "hp-envy";
     system.stateVersion = "26.11";
