@@ -6,7 +6,7 @@
   };
 
   flake.modules.homeManager.niri = { pkgs, ... }: {
-    home.packages = [ pkgs.kanshi ];
+    home.packages = [ pkgs.kanshi pkgs.wl-clipboard ];
     xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
     xdg.configFile."niri/cfg".source = ./niri/cfg;
     xdg.configFile."kanshi/config".source = ./niri/kanshi-config;
