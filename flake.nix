@@ -17,6 +17,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     niri-adv-rules = {
       url = "github:MangoCubes/niri-adv-rules";
       inputs.nixpkgs.follows = "nixpkgs";
