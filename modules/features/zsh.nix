@@ -92,8 +92,8 @@
           ls = "eza --icons always";
           ll = "eza -lh --icons --git";
           la = "eza -lah --icons --git";
-          rebuild = "sudo nixos-rebuild switch --flake ~/nixos-config";
-          update = "nix flake update --flake ~/nixos-config && rebuild";
+          rebuild = "nh os switch";
+          update = "nh os switch --update";
         };
 
         initContent = lib.mkMerge [
