@@ -134,8 +134,6 @@ grep experimental /etc/nix/nix.conf     # nix-command flakes
 ```bash
 git clone https://github.com/Jacob-Clay/nixos-config ~/nixos-config
 cd ~/nixos-config
-git config --global user.name "Jacob Clay"
-git config --global user.email "…"
 ```
 
 ### 4. Add the host
@@ -216,8 +214,8 @@ echo $NH_FLAKE            # /home/jacobc/nixos-config: `rebuild` works now
 sudo mv /etc/nixos /etc/nixos.old
 ```
 
-- [ ] **Push access to GitHub:** `nix shell nixpkgs#gh -c gh auth login`,
-      then `gh auth setup-git`
+- [ ] **Push access to GitHub:** `gh auth login` (gh and the git credential
+helper come from `features/git.nix`)
 - [ ] **Commit and push** the new host files
 - [ ] **Tailscale:** `sudo tailscale up` and open the printed link
 - [ ] **Syncthing:** open <http://127.0.0.1:8384>. The new machine has a **new
