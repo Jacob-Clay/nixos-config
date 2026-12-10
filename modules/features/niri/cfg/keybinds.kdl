@@ -1,0 +1,160 @@
+binds {
+
+    // ────────────── "Keybindings" ──────────────
+    // https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
+
+    // ─── Noctalia v5 keybinds ───
+    // https://docs.noctalia.dev/noctalia/ipc/
+
+    // #"Applications"
+    Mod+Return hotkey-overlay-title="Open Terminal: Kitty" { spawn "kitty"; }
+    Mod+CTRL+Return hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+B hotkey-overlay-title="Open Browser: Floorp" { spawn "floorp"; }
+    Mod+ALT+L hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg screen-lock"; }
+    Mod+Shift+Q hotkey-overlay-title="Session Menu: noctalia session" { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+E hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+    Mod+G hotkey-overlay-title="Open Steam" { spawn "steam"; }
+    Mod+Z hotkey-overlay-title="Open Whatsapp: zapzap" { spawn "zapzap"; }
+
+    // #"Noctalia Plugins"
+    Mod+Y hotkey-overlay-title="Keybind-Cheatsheet: open panel" { spawn "noctalia" "msg" "panel-toggle" "kenn/keybind-cheatsheet:cheatsheet"; }
+    Mod+Shift+Y hotkey-overlay-title="Keybind-Cheatsheet: refresh" { spawn "noctalia" "msg" "plugin" "kenn/keybind-cheatsheet:data" "all" "refresh"; }
+    Mod+U hotkey-overlay-title="Syncthing: open panel" { spawn "noctalia" "msg" "panel-toggle" "rylos/syncthing:panel"; }
+    Mod+Shift+U hotkey-overlay-title="Syncthing: refresh" { spawn "noctalia" "msg" "plugin" "rylos/syncthing:poller" "all" "refresh"; }
+    Mod+CTRL+U hotkey-overlay-title="Syncthing: open GUI" { spawn "noctalia" "msg" "plugin" "rylos/syncthing:poller" "all" "open"; }
+    Mod+I hotkey-overlay-title="Tailnet: open panel" { spawn "noctalia" "msg" "panel-toggle" "rylos/tailnet:panel"; }
+    Mod+Shift+I hotkey-overlay-title="Tailnet: refresh" { spawn "noctalia" "msg" "plugin" "rylos/tailnet:poller" "all" "refresh"; }
+
+    // #"Noctalia surfaces" — new in v5, no v4 equivalent in your old config.
+    // These keys were unbound in your setup; drop any you don't want.
+    Mod+S hotkey-overlay-title="Control Center" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Mod+Comma hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
+    Mod+V hotkey-overlay-title="Clipboard History" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+
+    // #"Media Controls"
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute allow-when-locked=true { spawn-sh "noctalia msg volume-mute"; }
+    XF86AudioMicMute allow-when-locked=true { spawn-sh "noctalia msg mic-mute"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "noctalia msg media next"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "noctalia msg media previous"; }
+    XF86AudioPlay allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+    XF86AudioPause allow-when-locked=true { spawn-sh "noctalia msg media toggle"; }
+
+    // Volume/brightness steps default to 5%. Pass a custom step if you prefer:
+    //   noctalia msg volume-up 10
+
+    // #"Brightness Controls"
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "noctalia msg brightness-down"; }
+
+    // ─── Everything below is pure niri and unchanged by the migration ───
+
+    // #"Window Movement and Focus"
+    Mod+Q { close-window; }
+    ALT+TAB repeat=false { toggle-overview; }
+    Mod+O repeat=false { toggle-overview; }
+
+    Mod+Left { focus-column-left; }
+    Mod+H { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+L { focus-column-right; }
+    Mod+Up { focus-window-or-workspace-up; }
+    Mod+K { focus-window-or-workspace-up; }
+    Mod+Down { focus-window-or-workspace-down; }
+    Mod+J { focus-window-or-workspace-down; }
+
+    Mod+CTRL+Left { move-column-left; }
+    Mod+CTRL+H { move-column-left; }
+    Mod+CTRL+Right { move-column-right; }
+    Mod+CTRL+L { move-column-right; }
+    Mod+CTRL+Up { move-window-up-or-to-workspace-up; }
+    Mod+CTRL+K { move-window-up-or-to-workspace-up; }
+    Mod+CTRL+Down { move-window-down-or-to-workspace-down; }
+    Mod+CTRL+J { move-window-down-or-to-workspace-down; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End { focus-column-last; }
+    Mod+CTRL+Home { move-column-to-first; }
+    Mod+CTRL+End { move-column-to-last; }
+
+    Mod+Shift+Left { focus-monitor-left; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+Up { focus-monitor-up; }
+    Mod+Shift+Down { focus-monitor-down; }
+
+    Mod+Shift+CTRL+Left { move-column-to-monitor-left; }
+    Mod+Shift+CTRL+Right { move-column-to-monitor-right; }
+    Mod+Shift+CTRL+Up { move-column-to-monitor-up; }
+    Mod+Shift+CTRL+Down { move-column-to-monitor-down; }
+
+    // #"Workspace Switching"
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+CTRL+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+CTRL+WheelScrollUp cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight { focus-column-right; }
+    Mod+WheelScrollLeft { focus-column-left; }
+    Mod+CTRL+WheelScrollRight { move-column-right; }
+    Mod+CTRL+WheelScrollLeft { move-column-left; }
+
+    Mod+Shift+WheelScrollDown { focus-column-right; }
+    Mod+Shift+WheelScrollUp { focus-column-left; }
+    Mod+CTRL+Shift+WheelScrollDown { move-column-right; }
+    Mod+CTRL+Shift+WheelScrollUp { move-column-left; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+CTRL+1 { move-column-to-workspace 1; }
+    Mod+CTRL+2 { move-column-to-workspace 2; }
+    Mod+CTRL+3 { move-column-to-workspace 3; }
+    Mod+CTRL+4 { move-column-to-workspace 4; }
+    Mod+CTRL+5 { move-column-to-workspace 5; }
+    Mod+CTRL+6 { move-column-to-workspace 6; }
+    Mod+CTRL+7 { move-column-to-workspace 7; }
+    Mod+CTRL+8 { move-column-to-workspace 8; }
+    Mod+CTRL+9 { move-column-to-workspace 9; }
+
+    Mod+TAB { focus-workspace-previous; }
+
+    // #"Layout Controls"
+    Mod+CTRL+F { expand-column-to-available-width; }
+    Mod+C { center-column; }
+    Mod+CTRL+C { center-visible-columns; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+M { switch-preset-column-width; }
+    Mod+Shift+M { switch-preset-column-width-back; }
+
+    // #"Modes"
+    Mod+T { toggle-window-floating; }
+    Mod+F { fullscreen-window; }
+    Mod+W { toggle-column-tabbed-display; }
+
+    // #"Screenshots"
+    CTRL+Shift+1 { screenshot; }
+    CTRL+Shift+2 { screenshot-screen; }
+    CTRL+Shift+3 { screenshot-window; }
+
+    // #"Emergency Escape Key"
+    // Use this when a fullscreen app blocks your keybinds.
+    // It disables any active keyboard shortcut inhibitor, restoring control.
+    Mod+ESCAPE allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // #"Exit / Power"
+    CTRL+ALT+Delete { quit; }
+    // Also quits Niri
+    Mod+Shift+P { power-off-monitors; }
+    // Turn off screens (useful for OLED or privacy)
+}

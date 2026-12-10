@@ -1,0 +1,8 @@
+profile laptop {
+    output "eDP-1" enable mode 1920x1080@60.164 position 0,0
+  }
+
+profile home {
+    output "LG Electronics LG ULTRAGEAR 503BOXM02162" enable mode 2560x1440@119.998 position 0,0
+    output "eDP-1" enable mode 1920x1080@60.164 position 2560,0
+  }

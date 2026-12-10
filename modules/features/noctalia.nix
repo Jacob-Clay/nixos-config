@@ -1,4 +1,4 @@
-{
+{ self, inputs, ... }: {
   flake.modules.nixos.noctalia = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.noctalia ];
 
@@ -6,5 +6,11 @@
       enable = true;
       passwordlessSyncUsers = [ "jacobc" ];
     };
+
+    home-manager.sharedModules = [ self.modules.homeManager.noctalia ];
+  };
+
+  flake.modules.homeManager.noctalia = {
+    xdg.configFile."noctalia/noctalia-config.toml".source = ./noctalia/noctalia-config.toml;
   };
 }
