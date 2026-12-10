@@ -4,4 +4,4 @@
 
 spawn-at-startup "noctalia"
 spawn-at-startup "kanshi"
-spawn-sh-at-startup "~/.cargo/bin/niri-adv-rules"
+spawn-sh-at-startup "niri-adv-rules"
