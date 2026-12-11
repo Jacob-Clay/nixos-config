@@ -8,19 +8,9 @@
   flake.modules.homeManager.niri = { pkgs, ... }: {
     home.packages = with pkgs; [
       kanshi
-      wl-clipboard
       capitaine-cursors
       inputs.niri-adv-rules.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
-
-    home.pointerCursor = {
-      enable = true;
-      name = "capitaine-cursors";
-      package = pkgs.capitaine-cursors;
-      size = 24;
-      gtk.enable = true;
-    };
-    gtk.enable = true;
 
     xdg.configFile = {
 

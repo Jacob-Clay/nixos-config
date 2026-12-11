@@ -271,5 +271,5 @@ device in the Tailscale admin console and in Syncthing on the other devices.
   not pinned by `flake.lock`. The cause is gaps in the module's plugin data,
   plus its scan of `~/.config/nvim`, which a flake build can't read.
 - Java debugging in nvim (the debug adapter isn't packaged by lazyvim-nix)
-- Spicetify (Spotify) and Millennium (Steam) theming
+- Millennium (Steam) theming
 - `hp-envy` hardware extras (mute/mic LEDs, fingerprint) were never set up
