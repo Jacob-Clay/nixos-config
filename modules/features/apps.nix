@@ -8,7 +8,6 @@
   flake.modules.homeManager.apps = { config, pkgs, ... }: {
     home.packages = with pkgs; [
       keepassxc
-      spotify
       discord
       zapzap
       qbittorrent
