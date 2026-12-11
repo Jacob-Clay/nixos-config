@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.base = { ... }: {
     programs.kdeconnect.enable = true;
     programs.localsend.enable = true;
     home-manager.sharedModules = [ self.modules.homeManager.apps ];

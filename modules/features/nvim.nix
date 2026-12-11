@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.base = { ... }: {
     home-manager.sharedModules = [ self.modules.homeManager.nvim ];
   };
 

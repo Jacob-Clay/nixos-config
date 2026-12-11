@@ -1,5 +1,5 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.base = {
+  flake.modules.nixos.base = { ... }: {
     networking.firewall = {
       allowedTCPPorts = [ 22000 ];
       allowedUDPPorts = [
@@ -10,7 +10,7 @@
     home-manager.sharedModules = [ self.modules.homeManager.syncthing ];
   };
 
-  flake.modules.homeManager.syncthing = {
+  flake.modules.homeManager.syncthing = { ... }: {
     services.syncthing.enable = true;
   };
 }

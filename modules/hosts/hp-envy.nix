@@ -14,8 +14,10 @@
     modules = with self.modules.nixos; [
       base
       hp-envy
+      desktop
       niri
       noctalia
+      umbriel
     ];
   };
 }

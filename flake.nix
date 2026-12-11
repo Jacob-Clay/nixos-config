@@ -25,6 +25,7 @@
     niri-adv-rules = {
       url = "github:MangoCubes/niri-adv-rules";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.rust-overlay.follows = "rust-overlay";
     };
 
     luciole.url = "github:noctalia-dev/luciole/cachix";

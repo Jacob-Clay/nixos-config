@@ -4,13 +4,21 @@
   };
 
   flake.modules.homeManager.desktop = { pkgs, ... }: {
-    home.packages = [ pkgs.wl-clipboard ];
+    home.packages = with pkgs; [
+      wl-clipboard
+      kanshi
+    ];
     home.pointerCursor = {
+      enable = true;
       name = "capitaine-cursors";
       package = pkgs.capitaine-cursors;
       size = 24;
       gtk.enable = true;
     };
     gtk.enable = true;
+
+    xdg.configFile = {
+      "kanshi/config".source = ./desktop/kanshi-config;
+    };
   };
 }
