@@ -27,9 +27,21 @@
     keyboard = {
       numlock_toggle = true;
       layout = "us,de";
+      options = "caps:escape";
+      track_layout = "global";
+    };
+    touchpad = {
+      tap = true;
+      natural_scroll = true;
     };
   };
   keybinds = {
+
+    "Alt+Space" = {
+      action = "keyboard-layout-next";
+      repeat = false;
+    };
+
     Mod = "spawn noctalia msg panel-toggle launcher";
     "Mod+1" = "workspace-switch --index 1";
     "Mod+2" = "workspace-switch --index 2";
