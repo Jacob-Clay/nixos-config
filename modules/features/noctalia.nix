@@ -2,9 +2,13 @@
   flake.modules.nixos.noctalia = { pkgs, ... }: {
     environment.systemPackages = [ pkgs.noctalia ];
 
-    services.displayManager.noctalia-greeter = {
-      enable = true;
-      passwordlessSyncUsers = [ "jacobc" ];
+    services = {
+      displayManager.noctalia-greeter = {
+        enable = true;
+        passwordlessSyncUsers = [ "jacobc" ];
+      };
+      upower.enable = true;
+      power-profiles-daemon.enable = true;
     };
 
     home-manager.sharedModules = [ self.modules.homeManager.noctalia ];

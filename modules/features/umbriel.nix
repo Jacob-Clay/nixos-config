@@ -6,11 +6,6 @@
   };
 
   flake.modules.homeManager.umbriel = { ... }: {
-    imports = [ inputs.umbriel.homeModules.default ];
-    programs.umbriel = {
-      enable = true;
-      package = null; # the NixOS module already installs it
-      settings = import ./umbriel/_settings.nix;
-    };
+    xdg.configFile."umbriel/config.toml".source = ./umbriel/config.toml;
   };
 }

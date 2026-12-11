@@ -1,6 +1,23 @@
 [bar.default]
 margin_ends = 0
 position = "bottom"
+start = ["workspaces"]
+center = ["clock", "keyboard layout"]
+end = [
+  "media",
+  "tray",
+  "notifications",
+  "clipboard",
+  "network",
+  "bluetooth",
+  "volume",
+  "brightness",
+  "battery",
+]
+
+[widget.media]
+hide_when_no_media = true
+hide_when_idle = true
 
 [calendar]
 enabled = true
