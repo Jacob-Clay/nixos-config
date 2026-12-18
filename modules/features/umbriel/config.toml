@@ -198,7 +198,7 @@ layout = "us,de"
 [input.touchpad]
 natural_scroll = true
 tap = true
-disable_on_typing = true
+# disable_on_typing = true
 
 # [input.touchpad.gestures.four_finger]
 # up = "overview"

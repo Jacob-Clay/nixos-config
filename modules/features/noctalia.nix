@@ -12,7 +12,7 @@
     };
 
     home-manager.sharedModules = [ self.modules.homeManager.noctalia ];
-    security.pam.services.greetd.enableGnomeKeyring = true;
+    security.pam.services.login.fprintAuth = false;
 
     qt = {
       enable = true;
