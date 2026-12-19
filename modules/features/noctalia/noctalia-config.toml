@@ -52,3 +52,23 @@ community_ids = ["libreoffice", "steam", "fastfetch"]
 
 [wallpaper.default]
 path = "@wallpaper@"
+
+[idle]
+behavior_order = ["lock", "screen-off", "suspend"]
+
+[idle.behavior.lock]
+enabled = true
+action = "lock"
+timeout = 300   # 5 min
+
+[idle.behavior.screen-off]
+enabled = true
+action = "screen-off"
+timeout = 330         # screen off 30 s after locking
+locked_timeout = 30   # if locked manually, screen off after 30 s
+
+[idle.behavior.suspend]
+enabled = true
+action = "command"
+command = "systemctl suspend-then-hibernate"
+timeout = 900                                # sleep after 15 min idle

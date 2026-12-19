@@ -13,8 +13,13 @@
 
       # Swap partition (own LUKS container). The installer put this in
       # configuration.nix, not hardware-configuration.nix
-      initrd.luks.devices."luks-0f4bc567-605b-46c7-ae42-f93459a0ddaa".device =
-        "/dev/disk/by-uuid/0f4bc567-605b-46c7-ae42-f93459a0ddaa";
+      initrd.luks.devices = {
+        "luks-0f4bc567-605b-46c7-ae42-f93459a0ddaa".device =
+          "/dev/disk/by-uuid/0f4bc567-605b-46c7-ae42-f93459a0ddaa";
+
+        "luks-0d785c0a-427a-4fa0-a449-6611ba6149d7".crypttabExtraOpts = [ "tpm2-device=auto" ];
+        "luks-0f4bc567-605b-46c7-ae42-f93459a0ddaa".crypttabExtraOpts = [ "tpm2-device=auto" ];
+      };
 
       # Unlock swap after root, so it reuses root's cached passphrase instead of prompting
       initrd.systemd.services."systemd-cryptsetup@luks\\x2d0f4bc567\\x2d605b\\x2d46c7\\x2dae42\\x2df93459a0ddaa" =
