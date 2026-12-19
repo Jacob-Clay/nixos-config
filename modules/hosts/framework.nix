@@ -18,6 +18,7 @@
       niri
       noctalia
       umbriel
+      limine
     ];
   };
 }
