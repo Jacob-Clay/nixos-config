@@ -14,17 +14,33 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/disk/by-uuid/8084ed8d-6149-4ab7-b30a-1cfb2d650097";
-      fsType = "ext4";
+    { device = "/dev/mapper/luks-0d785c0a-427a-4fa0-a449-6611ba6149d7";
+      fsType = "btrfs";
+    };
+
+  boot.initrd.luks.devices."luks-0d785c0a-427a-4fa0-a449-6611ba6149d7".device = "/dev/disk/by-uuid/0d785c0a-427a-4fa0-a449-6611ba6149d7";
+
+  fileSystems."/home" =
+    { device = "/dev/mapper/luks-0d785c0a-427a-4fa0-a449-6611ba6149d7";
+      fsType = "btrfs";
+      options = [ "subvol=home" ];
+    };
+
+  fileSystems."/nix" =
+    { device = "/dev/mapper/luks-0d785c0a-427a-4fa0-a449-6611ba6149d7";
+      fsType = "btrfs";
+      options = [ "subvol=nix" ];
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/FDBF-3AD9";
+    { device = "/dev/disk/by-uuid/BC32-893F";
       fsType = "vfat";
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices = [ ];
+  swapDevices =
+    [ { device = "/dev/mapper/luks-0f4bc567-605b-46c7-ae42-f93459a0ddaa"; }
+    ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.npu.enable = true;
