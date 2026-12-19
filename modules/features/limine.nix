@@ -4,7 +4,7 @@
     boot.loader.limine = {
       enable = true;
       maxGenerations = 15;
-     #  secureBoot.enable = true;
+      secureBoot.enable = true;
     };
     environment.systemPackages = [ pkgs.sbctl ];
   };

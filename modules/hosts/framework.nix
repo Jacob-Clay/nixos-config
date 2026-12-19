@@ -59,6 +59,7 @@
       noctalia
       umbriel
       limine
+      snapper
     ];
   };
 }

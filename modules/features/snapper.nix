@@ -1,0 +1,18 @@
+{ self, inputs, ... }: {
+  flake.modules.nixos.snapper = { ... }: {
+    services.snapper = {
+      persistentTimer = true;
+      configs.home = {
+        SUBVOLUME = "/home";
+        ALLOW_GROUPS = [ "wheel" ];
+        TIMELINE_CREATE = true;
+        TIMELINE_CLEANUP = true;
+        TIMELINE_LIMIT_HOURLY = 10;
+        TIMELINE_LIMIT_DAILY = 7;
+        TIMELINE_LIMIT_WEEKLY = 4;
+        TIMELINE_LIMIT_MONTHLY = 3;
+        TIMELINE_LIMIT_YEARLY = 1;
+      };
+    };
+  };
+}
