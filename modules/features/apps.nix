@@ -1,13 +1,14 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.base = { ... }: {
+  flake.modules.nixos.base = { pkgs, ... }: {
     programs.kdeconnect.enable = true;
     programs.localsend.enable = true;
+    # System-wide so polkitd sees KeePassXC's policy file (needed for Quick Unlock)
+    environment.systemPackages = [ pkgs.keepassxc ];
     home-manager.sharedModules = [ self.modules.homeManager.apps ];
   };
 
   flake.modules.homeManager.apps = { config, pkgs, ... }: {
     home.packages = with pkgs; [
-      keepassxc
       discord
       zapzap
       qbittorrent
@@ -26,6 +27,13 @@
         "browser.startup.page" = 3;
         "identity.fxaccounts.enabled" = true;
         "widget.use-xdg-desktop-portal.file-picker" = 1;
+
+        # No built-in password, card or address storage (KeePassXC handles credentials)
+        "signon.rememberSignons" = false;
+        "extensions.formautofill.creditCards.enabled" = false;
+        "extensions.formautofill.addresses.enabled" = false;
+        # Don't remember what's typed into forms and search boxes
+        "browser.formfill.enable" = false;
       };
     };
 

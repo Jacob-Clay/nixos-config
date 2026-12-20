@@ -2,7 +2,7 @@
 margin_ends = 0
 position = "bottom"
 start = ["workspaces"]
-center = ["clock", "keyboard layout"]
+center = ["clock", "keyboard_layout"]
 end = [
   "media",
   "tray",

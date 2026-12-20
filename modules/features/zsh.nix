@@ -27,6 +27,11 @@
       fzf.enable = true;
       zoxide.enable = true;
 
+      tealdeer = {
+        enable = true;
+        settings.updates.auto_update = true;
+      };
+
       zsh = {
         enable = true;
         autosuggestion.enable = true;
@@ -92,6 +97,7 @@
           ls = "eza --icons always";
           ll = "eza -lh --icons --git";
           la = "eza -lah --icons --git";
+          tree = "eza --tree --icons";
           rebuild = "nh os switch";
           update = "nh os switch --update";
         };
