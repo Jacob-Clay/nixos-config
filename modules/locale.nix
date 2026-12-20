@@ -1,6 +1,7 @@
 { self, inputs, ... }: {
-  flake.modules.nixos.base = { ... }: {
-    time.timeZone = "Europe/Berlin";
+  flake.modules.nixos.base = { lib, ... }: {
+    # Fallback: hosts with automatic-timezoned override it
+    time.timeZone = lib.mkDefault "Europe/Berlin";
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.extraLocaleSettings = {
       LC_ADDRESS = "de_DE.UTF-8";

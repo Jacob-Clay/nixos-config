@@ -33,6 +33,7 @@
       # Hibernate into that swap, resuming from it in the initrd
       resumeDevice = "/dev/mapper/luks-0f4bc567-605b-46c7-ae42-f93459a0ddaa";
     };
+    services.automatic-timezoned.enable = true;
     services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
     systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 

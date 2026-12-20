@@ -242,6 +242,7 @@ copy_to_clipboard = true
 # Applications
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+B" = { action = "spawn librewolf", repeat = false }
+"Mod+S" = { action = "spawn steam", repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
