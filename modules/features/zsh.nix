@@ -15,6 +15,7 @@
         eza
         bat
         bat-extras.batman
+        aria2
       ];
       sessionPath = [ "$HOME/.local/bin" ];
       sessionVariables = {
@@ -30,6 +31,15 @@
       tealdeer = {
         enable = true;
         settings.updates.auto_update = true;
+      };
+
+      aria2 = {
+        enable = true;
+        settings = {
+          max-connection-per-server = 8;
+          split = 8;
+          min-split-size = "5M";
+        };
       };
 
       zsh = {
