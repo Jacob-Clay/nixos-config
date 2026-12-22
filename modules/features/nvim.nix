@@ -45,10 +45,9 @@
         marksman
         markdownlint-cli2
         markdown-toc
-        # python (uv for my coverage keymap)
+        # python
         basedpyright
         ruff
-        uv
         # java
         jdt-language-server
         jdk

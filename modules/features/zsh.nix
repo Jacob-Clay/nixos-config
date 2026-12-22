@@ -86,6 +86,7 @@
         shellAliases = {
           h = "history";
           hg = "history | grep ";
+          cat = "bat";
           man = "batman";
           make = "make -j$(nproc)";
           ninja = "ninja -j$(nproc)";
