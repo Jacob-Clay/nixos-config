@@ -232,6 +232,7 @@ copy_to_clipboard = true
 "Mod+Escape" = "spawn noctalia msg panel-toggle session"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Alt+Space" = { action = "keyboard-layout-next", repeat = false }
+"XF86PowerOff" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 
 # Screenshot
 "Print" = "screenshot-output"

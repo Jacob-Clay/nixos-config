@@ -34,6 +34,14 @@
         "extensions.formautofill.addresses.enabled" = false;
         # Don't remember what's typed into forms and search boxes
         "browser.formfill.enable" = false;
+
+        # SudokuPad needs to see Shift/Ctrl being held
+        "privacy.fingerprintingProtection.granularOverrides" = builtins.toJSON [
+          {
+            firstPartyDomain = "sudokupad.app";
+            overrides = "-WidgetEvents,-KeyboardEvents";
+          }
+        ];
       };
     };
 

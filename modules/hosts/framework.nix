@@ -32,9 +32,16 @@
 
       # Hibernate into that swap, resuming from it in the initrd
       resumeDevice = "/dev/mapper/luks-0f4bc567-605b-46c7-ae42-f93459a0ddaa";
+
+      blacklistedKernelModules = [ "tiny_power_button" ];
     };
-    services.automatic-timezoned.enable = true;
-    services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+
+    services = {
+      automatic-timezoned.enable = true;
+      logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+      logind.settings.Login.HandlePowerKey = "ignore";
+    };
+
     systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 
     # btrfs: merged with the subvol= options from the hardware config
